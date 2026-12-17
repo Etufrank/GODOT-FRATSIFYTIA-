@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/base/Lieu.gd" id="1"]
+
+[node name="Locomotive" type="Node2D"]
+script = ExtResource("1")
+nom_wagon = "Locomotive"
+decor = "loco"
+spawn = Vector2(160, 560)
+pnj_nom = "Gustave"
+pnj_pos = Vector2(640, 340)
+dialogue_intro = "w3_gustave_intro"
+dialogue_apres_a = "w3_gustave_apres_mj5"
+dialogue_fin = "w3_gustave_victoire"
+flag_a = "minijeu_pompe_pression_reussi"
+flag_b = "minijeu_esquive_vapeur_reussi"
+scene_a = "res://scenes/minijeux/PompePression.tscn"
+scene_b = "res://scenes/minijeux/EsquiveVapeur.tscn"
+nom_a = "Pompe à pression"
+nom_b = "Esquive des jets de vapeur"
+est_final = true
