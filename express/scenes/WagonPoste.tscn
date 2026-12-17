@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/base/Lieu.gd" id="1"]
+
+[node name="WagonPoste" type="Node2D"]
+script = ExtResource("1")
+nom_wagon = "Wagon-Poste"
+decor = "poste"
+spawn = Vector2(160, 560)
+pnj_nom = "Léon"
+pnj_pos = Vector2(640, 340)
+dialogue_intro = "w2_leon_intro"
+dialogue_apres_a = "w2_leon_apres_mj3"
+dialogue_fin = "w2_leon_fin_lieu"
+flag_a = "minijeu_tri_courrier_reussi"
+flag_b = "minijeu_course_pigeons_reussi"
+scene_a = "res://scenes/minijeux/TriCourrier.tscn"
+scene_b = "res://scenes/minijeux/CoursePigeons.tscn"
+nom_a = "Tri du courrier"
+nom_b = "Course des pigeons"
+objet_sortie = "manuel_mecanicien"
+prochain_lieu = "res://scenes/Locomotive.tscn"
+prochain_nom = "Locomotive"
