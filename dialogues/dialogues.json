@@ -1,0 +1,107 @@
+{
+  "w1_mireille_intro": {
+    "lignes": [
+      {"nom": "Mireille", "texte": "ENFIN quelqu'un ! Tu as de la chance : mon four est en grève et ma soupe de nuages tourne au vinaigre !"},
+      {"nom": "Mireille", "texte": "Je suis Mireille, cheffe du Wagon-Restaurant. Et accessoirement la seule personne ici à savoir que le train est en panne."},
+      {"nom": "Mireille", "texte": "Cette secousse, tout à l'heure ? Elle a envoyé la vaisselle valdinguer et mes boîtes de thé rouler sous les tables."},
+      {"nom": "Mireille", "texte": "Sans couverts propres et sans thé, plus personne ne mangera ici. Et un équipage affamé, c'est un équipage de très mauvaise humeur."},
+      {"nom": "Mireille", "texte": "Deux bornes de service t'attendent : le tri des couverts et le sauvetage des thés. Ne m'abîme pas la porcelaine !"},
+      {"nom": "Mireille", "texte": "Réussis les deux, et je te donne de quoi passer au Wagon-Poste. Léon y est coincé sous une montagne de courrier."},
+      {"nom": "Mireille", "texte": "Allez, ouste ! Approche-toi d'une borne et appuie sur E. La soupe n'attend pas !"}
+    ]
+  },
+  "w1_mireille_apres_mj1": {
+    "lignes": [
+      {"nom": "Mireille", "texte": "Hmm. Pas une seule fourchette tordue dans mes tiroirs. Je n'y croyais plus !"},
+      {"nom": "Mireille", "texte": "Tu as le bon œil, et surtout le bon poignet. Mon ancien commis triait à peu près au hasard."},
+      {"nom": "Mireille", "texte": "Cette tasse fêlée, là ? C'était celle du capitaine. On va dire qu'elle s'est enfuie toute seule."},
+      {"nom": "Mireille", "texte": "Il reste les thés à sauver. Les casseroles glissent comme des patineuses : garde un œil dessus."},
+      {"nom": "Mireille", "texte": "Quand tu auras fini, reviens me voir. Je t'ai gardé une surprise... et une part de tarte."}
+    ]
+  },
+  "w1_mireille_fin_lieu": {
+    "effets": {"objets": ["cle_wagon_poste"]},
+    "lignes": [
+      {"nom": "Mireille", "texte": "Les thés sont à l'abri, les couverts sont rangés, la soupe a repris des couleurs. Tu es un miracle ambulant !"},
+      {"nom": "Mireille", "texte": "Tiens : la clé du Wagon-Poste. Léon l'avait laissée ici la semaine dernière, parce qu'il perd tout."},
+      {"nom": "Mireille", "texte": "Quand tu le verras, dis-lui que je ne suis pas sa mère. Mais qu'il doit manger quelque chose."},
+      {"nom": "Mireille", "texte": "Le train est en panne, et personne ne parle de la chaudière. Va voir ce qui s'y passe, d'accord ?"},
+      {"nom": "Mireille", "texte": "La porte est à ta droite. Et prends une brioche en passant. Allez, file !"}
+    ]
+  },
+  "w2_leon_intro": {
+    "lignes": [
+      {"nom": "Léon", "texte": "Aaah ! Qui est là ? Ne bougez pas, je ne vois que des taches... orange ? Rouges ? Mireille ?"},
+      {"nom": "Léon", "texte": "Ah non, une silhouette plus petite. Bonjour ! Je suis Léon, le postier. Excusez le désordre, c'est un système très personnel."},
+      {"nom": "Léon", "texte": "Mes lunettes ont glissé quand le train a freiné. Résultat : les lettres urgentes sont mélangées aux prospectus."},
+      {"nom": "Léon", "texte": "Et le pire : j'ai perdu le manuel du mécanicien ! Gustave l'attend, et sans lui la chaudière ne repartira jamais."},
+      {"nom": "Léon", "texte": "Je suis certain de l'avoir rangé quelque part dans ce wagon, mais impossible de le retrouver tant que tout est en vrac."},
+      {"nom": "Léon", "texte": "Il y a deux bornes : le tri du courrier, et la course des pigeons pour livrer le sac postal au bout du couloir."},
+      {"nom": "Léon", "texte": "Réussissez les deux, et je vous rends le manuel. Gauche pour l'urgent, droite pour les prospectus. Surtout, ne mélangez pas !"}
+    ]
+  },
+  "w2_leon_apres_mj3": {
+    "lignes": [
+      {"nom": "Léon", "texte": "Oh... ça respire ! Je retrouve enfin le dessus de mon bureau."},
+      {"nom": "Léon", "texte": "Cette lettre rouge, c'était une convocation du capitaine pour... avant-hier. Tant pis, il comprendra."},
+      {"nom": "Léon", "texte": "Vous avez des yeux de lynx. Ou alors ce sont mes lunettes qui sont de mauvais conseil."},
+      {"nom": "Léon", "texte": "Il reste les pigeons. Ils sont adorables, mais ils détestent les caisses. Et les caisses le leur rendent bien."},
+      {"nom": "Léon", "texte": "Courez jusqu'au sac postal, et le manuel est à vous. Promis, juré, croix de papier !"}
+    ]
+  },
+  "w2_leon_fin_lieu": {
+    "effets": {"objets": ["manuel_mecanicien"]},
+    "lignes": [
+      {"nom": "Léon", "texte": "Le sac postal ! Vous l'avez livré ! Je crois que je vais pleurer. Ou c'est la poussière."},
+      {"nom": "Léon", "texte": "Et regardez : le manuel du mécanicien était coincé derrière mon tampon. Moi qui l'ai cherché partout !"},
+      {"nom": "Léon", "texte": "Prenez-le. Il est un peu cornu, mais tout y est : schémas, valves, pressions, soupapes."},
+      {"nom": "Léon", "texte": "Gustave est dans la locomotive, tout au bout. Il est bourru, mais c'est un cœur d'or."},
+      {"nom": "Léon", "texte": "Et dites-lui que ce n'est pas moi qui ai égaré son manuel. C'est un pigeon. Un pigeon très malin."},
+      {"nom": "Léon", "texte": "La porte de la locomotive est à droite. Bonne chance, et attention à la vapeur !"}
+    ]
+  },
+  "w3_gustave_intro": {
+    "lignes": [
+      {"nom": "Gustave", "texte": "Hmpf. Un visiteur. Je suis Gustave. Mécanicien. Chaudière. Pas le temps de bavarder."},
+      {"nom": "Gustave", "texte": "Madame Vapeur, ma vieille locomotive, est tombée en panne au-dessus des nuages. Elle n'est pas fâchée, juste fatiguée."},
+      {"nom": "Gustave", "texte": "Pression en chute libre, joints qui fuient, soupapes qui sifflent. Ça sent le vieux café brûlé."},
+      {"nom": "Gustave", "texte": "Si on ne relance pas la chaudière avant la nuit, on dérivera jusqu'au prochain orage. Et je déteste les orages."},
+      {"nom": "Gustave", "texte": "Tu as le manuel ? Bien. Ça m'évitera de tout t'expliquer. Deux travaux : la pompe à pression et la valve finale."},
+      {"nom": "Gustave", "texte": "La pompe : tu pompes pour garder l'aiguille dans le vert. Ni trop, ni pas assez. Et surtout pas dans le rouge."},
+      {"nom": "Gustave", "texte": "La valve : traverse la salle en évitant les jets de vapeur. Ça brûle, ça siffle, mais ça se contourne. Au boulot !"}
+    ]
+  },
+  "w3_gustave_apres_mj5": {
+    "lignes": [
+      {"nom": "Gustave", "texte": "L'aiguille est restée dans le vert. Je n'ai rien dit, mais c'est du beau travail."},
+      {"nom": "Gustave", "texte": "Tu as un bon coup de poignet. Mon ancien apprenti pompait comme un canard enrhumé."},
+      {"nom": "Gustave", "texte": "La pression est stable, maintenant. Il ne reste plus qu'à fermer la valve finale."},
+      {"nom": "Gustave", "texte": "Les jets de vapeur sont capricieux : un coup ici, un coup là. Observe leur rythme."},
+      {"nom": "Gustave", "texte": "Attends-toi à avoir chaud. Mais ne reste jamais dans le blanc : c'est là que ça brûle !"}
+    ]
+  },
+  "w3_gustave_victoire": {
+    "effets": {"drapeaux": ["chaudiere_reparee"]},
+    "lignes": [
+      {"nom": "Gustave", "texte": "Clac. Plus un sifflement. La valve est close, la pression est parfaite."},
+      {"nom": "Gustave", "texte": "Madame Vapeur ronronne. Tu entends ? Ce bruit de vieux chat content."},
+      {"nom": "Gustave", "texte": "Honnêtement, je ne pensais pas qu'un voyageur de passage y arriverait. Je me suis trompé. Ça arrive. Rarement."},
+      {"nom": "Gustave", "texte": "Les pistons repartent. Les roues tournent. Ça, c'est de l'ouvrage."},
+      {"nom": "Gustave", "texte": "Appelle tout le monde. Mireille, Léon... on va fêter ça. Avec de la tarte, s'il en reste."},
+      {"nom": "Gustave", "texte": "Et si quelqu'un demande qui a réparé la chaudière : c'est toi. Moi, j'ai juste regardé."}
+    ]
+  },
+  "fin_equipage_bilan": {
+    "effets": {"drapeaux": ["jeu_termine"]},
+    "lignes": [
+      {"nom": "Mireille", "texte": "Le train repart ! Je le sens dans la marmite : la soupe bouillonne toute seule !"},
+      {"nom": "Léon", "texte": "Je ne vois pas bien, mais je crois que les nuages défilent à nouveau. C'est magnifique. Ou c'est une tache."},
+      {"nom": "Gustave", "texte": "Pression au vert. Aiguille stable. Madame Vapeur te remercie. Moi aussi. Un peu."},
+      {"nom": "Mireille", "texte": "Ce soir, repas pour tout l'équipage. Thé, tarte, et couverts bien droits !"},
+      {"nom": "Léon", "texte": "Je distribuerai le courrier au dessert. Tout est trié. Je crois."},
+      {"nom": "Gustave", "texte": "Un équipage, ça se compte sur les doigts d'une main. À trois, c'est déjà un orchestre."},
+      {"nom": "Mireille", "texte": "Bienvenue à bord de l'Express des Nuages, voyageur. La première tournée est pour toi !",
+       "texte_bonus": "Et aucune épreuve ratée, en plus ? Gustave, sors la bouteille spéciale : ce voyageur est officiellement membre d'honneur de l'équipage !"}
+    ]
+  }
+}
