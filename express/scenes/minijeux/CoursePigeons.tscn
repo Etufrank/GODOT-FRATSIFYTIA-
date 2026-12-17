@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeux/MinijeuRunner.gd" id="1"]
+
+[node name="CoursePigeons" type="Node2D"]
+script = ExtResource("1")
+titre = "Course des pigeons"
+consigne = "Cours dans le couloir et saute par-dessus les caisses (Espace, flèche haut ou Z) jusqu'au sac postal. Flèches gauche/droite : ralentir ou accélérer. 3 vies."
+flag_reussite = "minijeu_course_pigeons_reussi"
+mode = "pigeons"
+duree = 38.0
