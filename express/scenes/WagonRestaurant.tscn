@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/base/Lieu.gd" id="1"]
+
+[node name="WagonRestaurant" type="Node2D"]
+script = ExtResource("1")
+nom_wagon = "Wagon-Restaurant"
+decor = "restaurant"
+spawn = Vector2(160, 560)
+pnj_nom = "Mireille"
+pnj_pos = Vector2(640, 340)
+dialogue_intro = "w1_mireille_intro"
+dialogue_apres_a = "w1_mireille_apres_mj1"
+dialogue_fin = "w1_mireille_fin_lieu"
+flag_a = "minijeu_tri_couverts_reussi"
+flag_b = "minijeu_sauvetage_thes_reussi"
+scene_a = "res://scenes/minijeux/TriCouverts.tscn"
+scene_b = "res://scenes/minijeux/SauvetageThes.tscn"
+nom_a = "Tri des couverts"
+nom_b = "Sauvetage des thés"
+objet_sortie = "cle_wagon_poste"
+prochain_lieu = "res://scenes/WagonPoste.tscn"
+prochain_nom = "Wagon-Poste"
