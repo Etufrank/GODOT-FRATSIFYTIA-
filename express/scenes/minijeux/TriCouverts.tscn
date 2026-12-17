@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeux/MinijeuTri.gd" id="1"]
+
+[node name="TriCouverts" type="Node2D"]
+script = ExtResource("1")
+titre = "Tri des couverts"
+consigne = "Trie 15 objets : tasses et couverts intacts à gauche (flèche gauche ou Q), pièces tordues ou fêlées à droite (flèche droite ou D). 3 erreurs et c'est perdu !"
+flag_reussite = "minijeu_tri_couverts_reussi"
+mode = "couverts"
+duree = 35.0

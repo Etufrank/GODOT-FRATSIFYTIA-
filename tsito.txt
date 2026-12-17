@@ -1,0 +1,7 @@
+express/scenes/minijeux/SauvetageThes.tscn
+ * express/scenes/minijeux/TriCourrier.tscn
+ * express/scenes/minijeux/TriCouverts.tscn
+ * express/scripts/minijeux/MinijeuRunner.gd
+ * express/scripts/ui/EndScreen.gd
+ * express/scripts/ui/MainMenu.gd
+ * express/scripts/minijeux/MinijeuTri.gd

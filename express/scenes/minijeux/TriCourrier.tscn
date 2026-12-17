@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeux/MinijeuTri.gd" id="1"]
+
+[node name="TriCourrier" type="Node2D"]
+script = ExtResource("1")
+titre = "Tri du courrier"
+consigne = "Trie 15 lettres : enveloppes urgentes à gauche (flèche gauche ou Q), prospectus à droite (flèche droite ou D). 3 erreurs et c'est perdu !"
+flag_reussite = "minijeu_tri_courrier_reussi"
+mode = "courrier"
+duree = 35.0
