@@ -46,9 +46,15 @@ func _maj_cible() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("interagir"):
-		return
 	if GameState.dialogue_actif or Fx.en_transition:
+		return
+	if event.is_action_pressed("lampe"):
+		var lieu := get_parent()
+		if lieu.has_method("basculer_lampe"):
+			get_viewport().set_input_as_handled()
+			lieu.basculer_lampe()
+		return
+	if not event.is_action_pressed("interagir"):
 		return
 	if Engine.get_process_frames() == GameState.dialogue_ferme_frame:
 		return

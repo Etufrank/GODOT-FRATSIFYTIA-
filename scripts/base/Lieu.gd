@@ -34,11 +34,19 @@ var sortie: Variant
 var boite: Variant
 var l_obj: Label
 var l_inv: Label
+var l_cycle: Label
+var ambiance: CanvasModulate
+var lampe: PointLight2D
+var lampe_allumee := false
+var vue: Node2D
 var t := 0.0
 
 
 func _ready() -> void:
 	_murs()
+	ambiance = CanvasModulate.new()
+	ambiance.color = Color.WHITE
+	add_child(ambiance)
 	pnj = PNJ.new()
 	pnj.nom = pnj_nom
 	pnj.position = pnj_pos
@@ -65,7 +73,10 @@ func _ready() -> void:
 	boite = DIALOGUE.new()
 	add_child(boite)
 	boite.termine.connect(_apres_dialogue)
-	add_child(preload("res://scripts/Vue2D.gd").new())
+	vue = preload("res://scripts/Vue2D.gd").new() as Node2D
+	add_child(vue)
+	if decor == "loco":
+		_installer_lampe()
 	if not GameState.a_vu(dialogue_intro):
 		GameState.dialogue_actif = true
 		await get_tree().create_timer(1.0).timeout
@@ -115,10 +126,42 @@ func _hud() -> void:
 	barre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.add_child(barre)
 	c.add_child(Fx.etiquette(nom_wagon, 28, Fx.CUIVRE, Vector2(24, 9)))
-	l_obj = Fx.etiquette("", 21, Fx.CREME, Vector2(380, 13), 876, HORIZONTAL_ALIGNMENT_RIGHT)
+	l_obj = Fx.etiquette("", 21, Fx.CREME, Vector2(330, 13), 560, HORIZONTAL_ALIGNMENT_RIGHT)
 	c.add_child(l_obj)
-	l_inv = Fx.etiquette("", 18, Fx.CREME, Vector2(24, 690), 900)
+	l_cycle = Fx.etiquette("", 17, Fx.CREME, Vector2(900, 16), 350, HORIZONTAL_ALIGNMENT_RIGHT)
+	c.add_child(l_cycle)
+	l_inv = Fx.etiquette("", 18, Fx.CREME, Vector2(24, 690), 1200)
 	c.add_child(l_inv)
+
+
+func _installer_lampe() -> void:
+	var gradient := Gradient.new()
+	gradient.colors = PackedColorArray([Color(1.0, 1.0, 1.0, 0.95), Color(0.0, 0.0, 0.0, 0.0)])
+	gradient.offsets = PackedFloat32Array([0.0, 1.0])
+	var texture := GradientTexture2D.new()
+	texture.width = 256
+	texture.height = 256
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(0.5, 0.0)
+	texture.gradient = gradient
+	lampe = PointLight2D.new()
+	lampe.texture = texture
+	lampe.color = Color("ffd98a")
+	lampe.energy = 1.0
+	lampe.texture_scale = 1.8
+	lampe.blend_mode = Light2D.BLEND_MODE_ADD
+	lampe.enabled = false
+	add_child(lampe)
+
+
+func basculer_lampe() -> void:
+	if decor != "loco" or not is_instance_valid(lampe):
+		return
+	lampe_allumee = not lampe_allumee
+	lampe.enabled = lampe_allumee
+	Fx.bip()
+	Fx.toast("Lampe de sécurité allumée." if lampe_allumee else "Lampe de sécurité éteinte.")
 
 
 func vu(id: String) -> bool:
@@ -134,6 +177,10 @@ func choisir_dialogue() -> String:
 		return dialogue_apres_a
 	if a and b and dialogue_fin != "" and not vu(dialogue_fin):
 		return dialogue_fin
+	if decor == "loco" and not (a and b):
+		var ambiance_id := "w3_gustave_nuit" if GameState.est_nuit() else "w3_gustave_jour"
+		if not vu(ambiance_id):
+			return ambiance_id
 	return ""
 
 
@@ -170,11 +217,22 @@ func _apres_dialogue(id: String) -> void:
 func _process(delta: float) -> void:
 	t += delta
 	queue_redraw()
+	if is_instance_valid(ambiance):
+		if decor == "loco":
+			ambiance.color = Color.WHITE if GameState.a_drapeau("chaudiere_reparee") else Color("111522")
+		else:
+			ambiance.color = Color.WHITE.lerp(Color("384768"), GameState.intensite_nuit())
+	if decor == "loco" and is_instance_valid(lampe) and is_instance_valid(vue) and is_instance_valid(joueur):
+		lampe.position = vue.iso(joueur.position)
 	var intro_ok := GameState.a_vu(dialogue_intro)
 	borne_a.verrouillee = not intro_ok
 	borne_b.verrouillee = not intro_ok
 	pnj.alerte = choisir_dialogue() != ""
 	l_obj.text = texte_objectif()
+	if decor == "loco":
+		l_cycle.text = "%s — %s | F : lampe %s" % [GameState.periode_jour(), GameState.heure_affichee(), "allumée" if lampe_allumee else "éteinte"]
+	else:
+		l_cycle.text = "%s — %s" % [GameState.periode_jour(), GameState.heure_affichee()]
 	var noms: Array[String] = []
 	for o in GameState.inventaire:
 		noms.append(str(Fx.NOMS_OBJETS.get(o, o)))
