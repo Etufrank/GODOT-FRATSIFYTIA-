@@ -25,6 +25,9 @@ var etapes: Dictionary = {}
 var dialogue_actif := false
 var dialogue_ferme_frame := -1
 
+const AVANCEMENT_HEURE_PAR_EPREUVE := 1.5 / 24.0
+var heure_jour := 0.5
+
 var retour_lieu := ""
 var retour_nom := ""
 var retour_pos := Vector2.ZERO
@@ -36,6 +39,31 @@ func _ready() -> void:
 	_creer_actions()
 
 
+func avancer_heure_apres_epreuve() -> void:
+	heure_jour = fposmod(heure_jour + AVANCEMENT_HEURE_PAR_EPREUVE, 1.0)
+
+
+func intensite_nuit() -> float:
+	return (1.0 - cos(TAU * (heure_jour - 0.5))) * 0.5
+
+
+func est_nuit() -> bool:
+	return intensite_nuit() >= 0.55
+
+
+func periode_jour() -> String:
+	var nuit := intensite_nuit()
+	if nuit >= 0.55:
+		return "Nuit"
+	if nuit >= 0.12:
+		return "Crépuscule"
+	return "Jour"
+
+
+func heure_affichee() -> String:
+	return "%02d h" % int(floor(heure_jour * 24.0))
+
+
 func _creer_actions() -> void:
 	var defs := {
 		"gauche": [KEY_LEFT, KEY_Q, KEY_A],
@@ -44,6 +72,7 @@ func _creer_actions() -> void:
 		"bas": [KEY_DOWN, KEY_S],
 		"interagir": [KEY_E, KEY_SPACE, KEY_ENTER, KEY_KP_ENTER],
 		"saut": [KEY_SPACE, KEY_UP, KEY_Z, KEY_W],
+		"lampe": [KEY_F],
 	}
 	for action in defs:
 		if not InputMap.has_action(action):
@@ -89,6 +118,7 @@ func a_objet(objet: String) -> bool:
 func reset() -> void:
 	for f in FLAGS:
 		set(f, false)
+	heure_jour = 0.5
 	sans_echec = true
 	cle_wagon_poste = false
 	manuel_mecanicien = false
