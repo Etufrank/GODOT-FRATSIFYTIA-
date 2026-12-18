@@ -35,12 +35,15 @@ func _ready() -> void:
 	vies = vies_max
 	_creer_hud()
 	_installer()
+	add_child(Fx.pixeliser())
 	_creer_intro()
 	maj_hud()
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 1280, 720), Fx.ARDOISE)
+	Fx.ciel(self, t_global, true)
+	for y in [668.0, 700.0]:
+		draw_line(Vector2(0, y), Vector2(1280, y), Color("d9d4c7"), 5.0)
 	for i in 8:
 		var x := fmod(i * 190.0 + t_global * 8.0, 1400.0) - 60.0
 		draw_circle(Vector2(x, 690 - (i % 3) * 14), 60 + (i % 3) * 18, Fx.ARDOISE.lightened(0.04))
