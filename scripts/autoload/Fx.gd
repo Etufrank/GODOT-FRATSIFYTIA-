@@ -1,11 +1,11 @@
 extends CanvasLayer
 
-var ARDOISE := Color.html("1B1E28")
-var CREME := Color.html("F4EFE6")
-var CUIVRE := Color.html("D9822B")
-var ROUGE := Color.html("C83E37")
-var VERT := Color.html("2E9E6B")
-var BLEU_POSTE := Color.html("4A789C")
+var ARDOISE := Color.html("33294a")
+var CREME := Color.html("fff1d6")
+var CUIVRE := Color.html("e9914f")
+var ROUGE := Color.html("d9535a")
+var VERT := Color.html("5fa86a")
+var BLEU_POSTE := Color.html("5a93a8")
 
 const NOMS_OBJETS := {
 	"cle_wagon_poste": "Clé du Wagon-Poste",
@@ -31,9 +31,9 @@ class Pop extends Node2D:
 			queue_free()
 
 	func _draw() -> void:
-		var cu := Color.html("D9822B")
-		var cr := Color.html("F4EFE6")
-		var fond := Color.html("1B1E28")
+		var cu := Color.html("e9914f")
+		var cr := Color.html("fff1d6")
+		var fond := Color.html("33294a")
 		var a := clampf(1.0 - maxf(t - 1.4, 0.0) / 0.6, 0.0, 1.0)
 		var k := clampf(t / 0.3, 0.0, 1.0)
 		var s := k + sin(k * PI) * 0.25
@@ -86,14 +86,69 @@ func ellipse(d: CanvasItem, c: Vector2, rx: float, ry: float, col: Color) -> voi
 	d.draw_colored_polygon(pts, col)
 
 
-func perso(d: CanvasItem, p: Vector2, manteau: Color, a: float = 1.0, bob: float = 0.0) -> void:
-	d.draw_rect(Rect2(p.x - 15, p.y + 22, 30, 7), Color(0, 0, 0, 0.3 * a))
-	d.draw_rect(Rect2(p.x - 13, p.y - 8 + bob, 26, 30), Color(manteau, a))
-	d.draw_rect(Rect2(p.x - 13, p.y + 8 + bob, 26, 5), Color(CUIVRE, a))
-	d.draw_circle(Vector2(p.x, p.y - 18 + bob), 12, Color(CREME, a))
-	d.draw_rect(Rect2(p.x - 13, p.y - 31 + bob, 26, 10), Color(CUIVRE, a))
-	d.draw_circle(Vector2(p.x - 4, p.y - 17 + bob), 2, Color(ARDOISE, a))
-	d.draw_circle(Vector2(p.x + 4, p.y - 17 + bob), 2, Color(ARDOISE, a))
+# Sprites originaux en pixel art : une lettre = un pixel.
+# h coiffe, s peau, e yeux, c habit, d détail, p pantalon, b chaussures, m poils
+const CORPS := ["............", "....hhhh....", "...hhhhhh...", "...hssssh...", "...sesses...", "...ssssss...", "....ssss....", "..ccddddcc..", ".cccccccccc.", ".sccccccccs.", ".sccccccccs.", "..cccccccc..", "...cccccc...", "...pp..pp...", "...pp..pp...", "..bbb..bbb.."]
+# qui : [coiffe, habit, détail, rangées qui changent]
+const PERSOS := {
+	"joueur": ["d9443f", "f2c14e", "d9443f", {1: "...hhhhh....", 2: "..hhhhhhhh..", 8: "mccccccccc..", 9: "mmccccccccs.", 10: "mmccccccccs."}],
+	"Mireille": ["ffffff", "c9566b", "fff1d6", {0: "...hhhhhh...", 1: "...hhhhhh...", 2: "....hhhh....", 3: "..mmssssmm..", 9: ".scddddddcs.", 10: ".scddddddcs.", 11: "..ddddddcc.."}],
+	"Léon": ["2f5d8a", "4f86b5", "c98d4a", {2: "..hhhhhhhhh.", 5: "...smmmms...", 8: ".cddcccccc..", 10: ".sccccccddd.", 11: "..ccccccddd."}],
+	"Gustave": ["6b5b53", "d9772f", "8fd0d8", {2: "...ddhhdd...", 5: "...mmmmmm...", 6: "...mmmmmm...", 7: "..ccmmmmcc..", 8: ".ccccmmcccc."}],
+	"pnj0": ["5b3a29", "6aa37a", "fff1d6", {}], "pnj1": ["e0a84e", "8a6fb0", "f2c14e", {}],
+	"pnj2": ["2d2a3a", "d9775f", "fff1d6", {}], "pnj3": ["b5573f", "5a93a8", "e9914f", {}],
+}
+
+
+func sprite(d: CanvasItem, qui: String, pied: Vector2, px: float, sens := 1.0, rangees := 16, a := 1.0) -> void:
+	var fiche: Array = PERSOS.get(qui, PERSOS["pnj0"])
+	var couleurs := {"h": Color(fiche[0]), "c": Color(fiche[1]), "d": Color(fiche[2]), "s": Color("f3c9a0"), "e": Color("2b2238"), "p": Color("4a4668"), "b": Color("33283a"), "m": Color("a0704f") if qui == "joueur" else Color("d8d0c8")}
+	for y in rangees:
+		var ligne: String = fiche[3].get(y, CORPS[y])
+		for x in 12:
+			var k := ligne[x]
+			if k != ".":
+				var col: Color = couleurs[k]
+				col.a = a
+				d.draw_rect(Rect2(pied.x + ((x - 6) if sens > 0 else (5 - x)) * px, pied.y - (rangees - y) * px, px, px), col)
+
+
+func perso(d: CanvasItem, p: Vector2, _manteau: Color, a: float = 1.0, bob: float = 0.0) -> void:
+	sprite(d, "joueur", p + Vector2(0, 30 + bob), 4.0, 1.0, 16, a)
+
+
+func ciel(d: CanvasItem, t: float, soir: bool) -> void:
+	var intensite_nuit := GameState.intensite_nuit()
+	if soir:
+		intensite_nuit = maxf(intensite_nuit, 0.72)
+	var haut := Color("7fc4e0").lerp(Color("18264a"), intensite_nuit)
+	var bas := Color("f6dcc0").lerp(Color("536080"), intensite_nuit)
+	for i in 12:
+		d.draw_rect(Rect2(0, i * 60, 1280, 60), haut.lerp(bas, i / 11.0))
+	if intensite_nuit > 0.12:
+		for i in 24:
+			var x := fposmod(i * 173.0 + t * (4.0 + i % 3), 1280.0)
+			var y := 28.0 + fposmod(i * 97.0, 300.0)
+			d.draw_circle(Vector2(x, y), 1.5, Color(CREME, intensite_nuit * 0.9))
+		d.draw_circle(Vector2(1050, 82), 28, Color("fff1c1", intensite_nuit))
+		d.draw_circle(Vector2(1062, 72), 25, Color("26365d", intensite_nuit))
+	for i in 34:
+		var p := Vector2(fmod(i * 211.0 + t * (10.0 + i % 3 * 9.0), 1500.0) - 110.0, 40.0 + fmod(i * 137.0, 700.0))
+		var col := Color(1.0, 0.96, 0.9, lerpf(0.95, 0.42, intensite_nuit))
+		for o in [Vector3(0, 0, 40), Vector3(38, 8, 30), Vector3(-36, 10, 28)]:
+			ellipse(d, p + Vector2(o.x, o.y), o.z * 1.4, o.z * 0.7, col)
+
+
+func pixeliser() -> ColorRect:
+	var r := ColorRect.new()
+	r.size = Vector2(1280, 720)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = "shader_type canvas_item;\nuniform sampler2D ecran : hint_screen_texture, filter_nearest;\nvoid fragment() { vec2 g = vec2(640.0, 360.0); COLOR = texture(ecran, (floor(SCREEN_UV * g) + 0.5) / g); }"
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	r.material = m
+	return r
 
 
 func train(d: CanvasItem, x: float, y: float, t: float) -> void:
