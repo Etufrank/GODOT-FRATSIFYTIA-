@@ -1,0 +1,25 @@
+L'EXPRESS DES NUAGES — CRÉDITS
+
+Graphismes :
+
+- Personnages (assets/sprites/chars/, 24 planches : joueur, Mireille, Léon, Gustave
+  et 20 passagers) : générés pour ce projet le 18 décembre 2026 avec un outil de
+  génération d'images (aucune licence tierce). L'ancien « Urban Character Pack »
+  n'est plus utilisé.
+
+- Isometric Furniture and Walls — RatMoleRat — CC0 1.0
+  https://opengameart.org/content/isometric-furniture-and-walls
+  (mobilier, sols et murs : assets/sprites/furniture/)
+
+- Background Clouds And Mountains Parallax — FabinhoSC (Fábio) — CC0 1.0
+  https://opengameart.org/content/background-clouds-and-mountains-parallax
+  (nuages et montagnes : assets/sprites/sky/)
+
+Police :
+
+- Pixelify Sans — Stefie Justprince — SIL Open Font License 1.1
+  https://fonts.google.com/specimen/Pixelify+Sans
+
+Sons : synthétisés par le code (scripts/fx.gd), aucun fichier externe.
+
+Détail complet (liens directs, conditions) : SOURCES_GRAPHIQUES.md

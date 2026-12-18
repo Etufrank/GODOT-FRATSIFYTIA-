@@ -1,4 +1,6 @@
-extends "res://scripts/base/MinijeuBase.gd"
+extends "res://scripts/minijeux/minijeu_base.gd"
+## Sauvetage des thés (mode « cuisine ») et Esquive des jets de vapeur (mode « vapeur »).
+## Déplacement : flèches ou ZQSD. 3 vies.
 
 const ZONE := Rect2(80, 110, 1120, 570)
 const VIT := 260.0
@@ -94,7 +96,8 @@ func _jeu(delta: float) -> void:
 
 func _dessiner(d: Node2D) -> void:
 	var vapeur := mode == "vapeur"
-	var sol := Fx.ARDOISE.lightened(0.12) if vapeur else Fx.CUIVRE.darkened(0.7)
+	var sol := Fx.ARDOISE.lightened(0.12) if vapeur else Color("c98b5b").darkened(0.15)
+	d.draw_rect(Rect2(ZONE.position.x - 8, ZONE.position.y - 8, ZONE.size.x + 16, ZONE.size.y + 16), Fx.ARDOISE)
 	d.draw_rect(ZONE, sol)
 	d.draw_rect(ZONE, Fx.CUIVRE, false, 4.0)
 	if vapeur:
@@ -134,4 +137,5 @@ func _dessiner(d: Node2D) -> void:
 			d.draw_circle(q, 16, Fx.ARDOISE.lightened(0.1))
 			d.draw_rect(Rect2(q.x + 26, q.y - 5, 30, 10), Fx.CUIVRE)
 	var a2 := 0.35 if invuln > 0.0 and int(t_global * 14.0) % 2 == 0 else 1.0
-	Fx.perso(d, pos + Vector2(0, -4), Fx.VERT, a2)
+	Fx.ellipse(d, pos + Vector2(0, 28), 26, 8, Color(0, 0, 0, 0.25))
+	Persos.dessiner_perso(d, "joueur", pos + Vector2(0, 34), 1.5, false, int(t_global * 2.0) % 3, a2)

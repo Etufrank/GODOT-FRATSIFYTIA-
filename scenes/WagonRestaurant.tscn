@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="5"]
+
+[node name="WagonRestaurant" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "restaurant"
+titre = "Wagon-Restaurant"
+couleur_fond = Color(0.2, 0.16, 0.26, 1)
+dialogue_arrivee = "restaurant_arrivee"
+nom_wagon = "Wagon-Restaurant"
+decor = "restaurant"
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(160, 520)
+
+[node name="PnjMireille" parent="." instance=ExtResource("3")]
+position = Vector2(640, 356)
+nom_affiche = "Mireille"
+sprite = "mireille"
+face = 1
+est_principal = true
+dialogue_intro = "w1_mireille_intro"
+dialogue_apres_a = "w1_mireille_apres_mj1"
+dialogue_fin = "w1_mireille_fin_lieu"
+flag_a = "minijeu_tri_couverts_reussi"
+flag_b = "minijeu_sauvetage_thes_reussi"
+
+[node name="PnjRado" parent="." instance=ExtResource("3")]
+position = Vector2(282, 320)
+nom_affiche = "Rado"
+sprite = "pass_rado"
+dialogue_id = "marche_rado"
+dialogue_apres = "marche_rado_apres"
+drapeau_apres = "minijeu_tri_couverts_reussi"
+
+[node name="BorneA" parent="." instance=ExtResource("4")]
+position = Vector2(128, 338)
+libelle = "Tri des couverts"
+nom_affiche = "Tri des couverts"
+scene_minijeu = "res://scenes/minijeux/TriCouverts.tscn"
+nom_minijeu = "tri_couverts"
+flag = "minijeu_tri_couverts_reussi"
+msg_verrou = "Parle d'abord à Mireille."
+
+[node name="BorneB" parent="." instance=ExtResource("4")]
+position = Vector2(1152, 338)
+libelle = "Sauvetage des thés"
+nom_affiche = "Sauvetage des thés"
+scene_minijeu = "res://scenes/minijeux/SauvetageThes.tscn"
+nom_minijeu = "sauvetage_thes"
+flag = "minijeu_sauvetage_thes_reussi"
+msg_verrou = "Parle d'abord à Mireille."
+
+[node name="Sortie" parent="." instance=ExtResource("5")]
+position = Vector2(1254, 470)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisRestaurant"
+libelle = "Porte"
+nom_destination = "Carte du train"
+drapeaux_requis = ["minijeu_tri_couverts_reussi", "minijeu_sauvetage_thes_reussi"]
+objet_requis = "cle_wagon_poste"
+message_bloque = "Les épreuves de ce wagon ne sont pas terminées."
+msg_objet = "Parle à Mireille pour obtenir la clé du Wagon-Poste."
+taille = Vector2(150, 150)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(160, 520)

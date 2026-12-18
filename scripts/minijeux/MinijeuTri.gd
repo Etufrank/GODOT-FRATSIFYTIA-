@@ -1,4 +1,7 @@
-extends "res://scripts/base/MinijeuBase.gd"
+extends "res://scripts/minijeux/minijeu_base.gd"
+## Tri des couverts / Tri du courrier.
+## 15 objets arrivent un par un : flèche gauche (ou Q) = bac de gauche,
+## flèche droite (ou D) = bac de droite. 3 erreurs et c'est perdu.
 
 const TOTAL := 15
 
@@ -31,18 +34,12 @@ func _installer() -> void:
 	info("Triés : 0/%d" % TOTAL)
 
 
-func _demarrer() -> void:
-	pass
-
-
 func _suivant() -> void:
 	var it: Dictionary = file[index]
-	var d := Dessin.new()
-	d.cb = _dessiner_objet.bind(bool(it["bon"]), int(it["v"]))
-	d.position = Vector2(640, 400)
+	var d := nouveau_dessin(_dessiner_objet.bind(bool(it["bon"]), int(it["v"])))
+	d.position = Vector2(640, 388)
 	d.scale = Vector2(0.6, 0.6)
-	add_child(d)
-	create_tween().tween_property(d, "scale", Vector2.ONE, 0.1)
+	create_tween().tween_property(d, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	courant = d
 
 
@@ -79,7 +76,7 @@ func _trier(gauche: bool) -> void:
 	else:
 		perdre_vie()
 	info("Triés : %d/%d" % [index, TOTAL])
-	if fini:
+	if partie_finie:
 		return
 	if index >= TOTAL:
 		terminer(true, score)
@@ -92,21 +89,35 @@ func _dessiner_bacs(d: Node2D) -> void:
 		var g := cote == 0
 		var col := col_g if g else col_d
 		var lueur := lueur_g if g else lueur_d
-		var r := Rect2(90, 250, 320, 380) if g else Rect2(870, 250, 320, 380)
-		d.draw_rect(r, col.darkened(0.6))
+		var r := Rect2(90, 240, 320, 360) if g else Rect2(870, 240, 320, 360)
+		d.draw_rect(r, Color(Fx.ARDOISE, 0.9))
+		d.draw_rect(r, col.darkened(0.35))
+		d.draw_rect(Rect2(r.position.x + 8, r.position.y + 8, r.size.x - 16, r.size.y - 16), col.darkened(0.62))
 		d.draw_rect(r, col, false, 5.0)
+		d.draw_rect(Rect2(r.position.x + 22, r.position.y + 30, r.size.x - 44, 70), col.darkened(0.45))
+		d.draw_rect(Rect2(r.position.x + 22, r.position.y + 30, r.size.x - 44, 70), col, false, 2.0)
 		if lueur > 0.0:
-			d.draw_rect(r, Color(Fx.VERT if lueur_ok else Fx.ROUGE, 0.45 * lueur))
-		Fx.texte(d, etiq_g if g else etiq_d, Vector2(r.position.x, r.position.y + 50), 38, Fx.CREME, r.size.x)
-		Fx.texte(d, "Flèche gauche / Q" if g else "Flèche droite / D", Vector2(r.position.x, r.end.y - 20), 22, Fx.CREME, r.size.x)
-	d.draw_rect(Rect2(500, 260, 280, 280), Fx.ARDOISE.lightened(0.08))
-	d.draw_rect(Rect2(500, 260, 280, 280), Fx.CUIVRE, false, 3.0)
+			d.draw_rect(r, Color(Fx.VERT if lueur_ok else Fx.ROUGE, 0.42 * lueur))
+		Fx.texte(d, etiq_g if g else etiq_d, Vector2(r.position.x, r.position.y + 78), 38, Fx.CREME, r.size.x)
+		d.draw_rect(Rect2(r.position.x + 60, r.end.y - 74, r.size.x - 120, 44), Fx.ARDOISE)
+		d.draw_rect(Rect2(r.position.x + 60, r.end.y - 74, r.size.x - 120, 44), Fx.CUIVRE, false, 2.0)
+		Fx.texte(d, "← / Q" if g else "→ / D", Vector2(r.position.x + 60, r.end.y - 44), 24, Fx.CREME, r.size.x - 120)
+	# Présentoir central
+	d.draw_rect(Rect2(500, 248, 280, 280), Color(Fx.ARDOISE, 0.88))
+	d.draw_rect(Rect2(500, 248, 280, 280), Fx.CUIVRE, false, 3.0)
+	d.draw_rect(Rect2(514, 262, 252, 252), Color(Fx.ARDOISE_CLAIR, 0.55))
+	# Pastilles de progression
 	for i in TOTAL:
-		var c := Fx.VERT if i < index else Fx.ARDOISE.lightened(0.3)
-		d.draw_circle(Vector2(330 + i * 40.0, 100), 10, c)
+		var c := Fx.VERT if i < index else Fx.ARDOISE_CLAIR.lightened(0.15)
+		d.draw_circle(Vector2(330 + i * 41.0, 102), 11, c)
+		d.draw_arc(Vector2(330 + i * 41.0, 102), 11, 0, TAU, 16, Fx.CUIVRE if i < index else Fx.ARDOISE_CLAIR, 2.0)
+	Fx.texte(d, "Trie chaque objet dans le bon bac", Vector2(0, 700 - 78), 22, Fx.CREME, 1280)
 
 
 func _dessiner_objet(d: Node2D, bon: bool, v: int) -> void:
+	# Cadre de carte autour de l'objet
+	d.draw_rect(Rect2(-108, -100, 216, 200), Color(Fx.CREME, 0.1))
+	d.draw_rect(Rect2(-108, -100, 216, 200), Color(Fx.CUIVRE, 0.8), false, 3.0)
 	var cr := Fx.CREME
 	var cu := Fx.CUIVRE
 	var ro := Fx.ROUGE

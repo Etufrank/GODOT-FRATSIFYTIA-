@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+
+[node name="Carte" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "carte"
+titre = "Carte du train"
+couleur_fond = Color(0.2, 0.16, 0.26, 1)
+dialogue_arrivee = "carte_intro"
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(640, 592)
+
+[node name="DepuisRestaurant" type="Marker2D" parent="."]
+position = Vector2(285, 592)
+
+[node name="DepuisPoste" type="Marker2D" parent="."]
+position = Vector2(640, 592)
+
+[node name="DepuisLocomotive" type="Marker2D" parent="."]
+position = Vector2(995, 592)
+
+[node name="SortieRestaurant" parent="." instance=ExtResource("3")]
+position = Vector2(285, 320)
+destination = "res://scenes/WagonRestaurant.tscn"
+point_arrivee = "Depart"
+libelle = "Wagon-Restaurant"
+nom_destination = "Wagon-Restaurant"
+taille = Vector2(250, 190)
+
+[node name="SortiePoste" parent="." instance=ExtResource("3")]
+position = Vector2(640, 320)
+destination = "res://scenes/WagonPoste.tscn"
+point_arrivee = "Depart"
+libelle = "Wagon-Poste"
+nom_destination = "Wagon-Poste"
+drapeaux_requis = ["minijeu_tri_couverts_reussi", "minijeu_sauvetage_thes_reussi"]
+message_bloque = "Termine d'abord les épreuves du Wagon-Restaurant."
+taille = Vector2(250, 190)
+
+[node name="SortieLocomotive" parent="." instance=ExtResource("3")]
+position = Vector2(995, 320)
+destination = "res://scenes/Locomotive.tscn"
+point_arrivee = "Depart"
+libelle = "Locomotive"
+nom_destination = "Locomotive"
+drapeaux_requis = ["minijeu_tri_courrier_reussi", "minijeu_course_pigeons_reussi"]
+message_bloque = "Termine d'abord les épreuves du Wagon-Poste."
+taille = Vector2(250, 190)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(640, 592)

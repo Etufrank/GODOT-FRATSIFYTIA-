@@ -1,4 +1,6 @@
-extends "res://scripts/base/MinijeuBase.gd"
+extends "res://scripts/minijeux/minijeu_base.gd"
+## Course des pigeons : courir et sauter par-dessus les caisses (Espace / flèche haut / Z)
+## jusqu'au sac postal. Flèches gauche/droite : ralentir ou accélérer. 3 vies.
 
 const SOL := 560.0
 const X_J := 230.0
@@ -54,7 +56,8 @@ func _jeu(delta: float) -> void:
 
 
 func _dessiner(d: Node2D) -> void:
-	d.draw_rect(Rect2(0, 56, 1280, 504), Fx.BLEU_POSTE.darkened(0.45))
+	# Couloir du wagon postal
+	d.draw_rect(Rect2(0, 66, 1280, 500), Fx.BLEU_POSTE.darkened(0.5))
 	for i in 7:
 		var x := fmod(i * 230.0 - dist * 0.4, 1600.0)
 		if x < -100.0:
@@ -62,17 +65,17 @@ func _dessiner(d: Node2D) -> void:
 		d.draw_rect(Rect2(x, 150, 90, 130), Fx.BLEU_POSTE.lerp(Fx.CREME, 0.45))
 		d.draw_rect(Rect2(x, 150, 90, 130), Fx.CUIVRE, false, 5.0)
 		d.draw_circle(Vector2(x + 50, 240), 22, Fx.CREME)
-	d.draw_rect(Rect2(0, SOL, 1280, 160), Color.html("C9A474").darkened(0.5))
+	d.draw_rect(Rect2(0, SOL, 1280, 160), Color("c98b5b").darkened(0.35))
 	d.draw_rect(Rect2(0, SOL, 1280, 10), Fx.CUIVRE)
 	for i in 12:
 		var x2 := fmod(i * 140.0 - dist, 1680.0)
 		if x2 < -20.0:
 			x2 += 1680.0
-		d.draw_line(Vector2(x2, SOL + 10), Vector2(x2 - 40, 720), Color.html("C9A474").darkened(0.65), 3.0)
+		d.draw_line(Vector2(x2, SOL + 10), Vector2(x2 - 40, 720), Color("c98b5b").darkened(0.55), 3.0)
 	for c in caisses:
 		var sx: float = c.position.x - dist
 		if sx > -150.0 and sx < 1300.0:
-			d.draw_rect(Rect2(sx, c.position.y, c.size.x, c.size.y), Color.html("C9A474"))
+			d.draw_rect(Rect2(sx, c.position.y, c.size.x, c.size.y), Color("c98b5b"))
 			d.draw_rect(Rect2(sx, c.position.y, c.size.x, c.size.y), Fx.ARDOISE, false, 4.0)
 			d.draw_line(Vector2(sx, c.position.y), Vector2(sx + c.size.x, c.end.y), Fx.ARDOISE, 3.0)
 	var bx := BUT - dist
@@ -91,5 +94,5 @@ func _dessiner(d: Node2D) -> void:
 	d.draw_colored_polygon(PackedVector2Array([p + Vector2(26, -30), p + Vector2(38, -27), p + Vector2(26, -24)]), Color(Fx.CUIVRE, al))
 	d.draw_circle(p + Vector2(21, -32), 2, Color(Fx.ARDOISE, al))
 	d.draw_colored_polygon(PackedVector2Array([p + Vector2(-6, -20), p + Vector2(-22, -34 - aile), p + Vector2(6, -22)]), Color(Fx.BLEU_POSTE.lightened(0.3), al))
-	d.draw_rect(Rect2(240, 70, 800, 12), Fx.ARDOISE.lightened(0.2))
-	d.draw_rect(Rect2(240, 70, 800.0 * clampf(dist / BUT, 0.0, 1.0), 12), Fx.VERT)
+	d.draw_rect(Rect2(240, 86, 800, 14), Fx.ARDOISE.lightened(0.2))
+	d.draw_rect(Rect2(240, 86, 800.0 * clampf(dist / BUT, 0.0, 1.0), 14), Fx.VERT)

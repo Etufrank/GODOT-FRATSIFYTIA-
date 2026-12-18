@@ -1,0 +1,70 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="5"]
+
+[node name="Locomotive" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "loco"
+titre = "Locomotive"
+couleur_fond = Color(0.2, 0.16, 0.26, 1)
+dialogue_arrivee = "loco_arrivee"
+nom_wagon = "Locomotive"
+decor = "loco"
+est_final = true
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(160, 520)
+
+[node name="PnjGustave" parent="." instance=ExtResource("3")]
+position = Vector2(640, 356)
+nom_affiche = "Gustave"
+sprite = "gustave"
+face = 1
+est_principal = true
+dialogue_intro = "w3_gustave_intro"
+dialogue_apres_a = "w3_gustave_apres_mj5"
+dialogue_fin = "w3_gustave_victoire"
+flag_a = "minijeu_pompe_pression_reussi"
+flag_b = "minijeu_esquive_vapeur_reussi"
+
+[node name="PnjTojo" parent="." instance=ExtResource("3")]
+position = Vector2(563, 628)
+nom_affiche = "Tojo"
+sprite = "pass_tojo"
+face = 1
+dialogue_id = "colline_tojo"
+dialogue_apres = "colline_tojo_apres"
+drapeau_apres = "minijeu_pompe_pression_reussi"
+
+[node name="BorneA" parent="." instance=ExtResource("4")]
+position = Vector2(128, 338)
+libelle = "Pompe à pression"
+nom_affiche = "Pompe à pression"
+scene_minijeu = "res://scenes/minijeux/PompePression.tscn"
+nom_minijeu = "pompe_pression"
+flag = "minijeu_pompe_pression_reussi"
+msg_verrou = "Parle d'abord à Gustave."
+
+[node name="BorneB" parent="." instance=ExtResource("4")]
+position = Vector2(1152, 338)
+libelle = "Esquive des jets de vapeur"
+nom_affiche = "Esquive des jets de vapeur"
+scene_minijeu = "res://scenes/minijeux/EsquiveVapeur.tscn"
+nom_minijeu = "esquive_vapeur"
+flag = "minijeu_esquive_vapeur_reussi"
+msg_verrou = "Parle d'abord à Gustave."
+
+[node name="Sortie" parent="." instance=ExtResource("5")]
+position = Vector2(1254, 470)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisLocomotive"
+libelle = "Porte"
+nom_destination = "Carte du train"
+taille = Vector2(150, 150)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(160, 520)

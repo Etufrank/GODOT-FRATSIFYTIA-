@@ -1,0 +1,73 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="5"]
+
+[node name="WagonPoste" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "poste"
+titre = "Wagon-Poste"
+couleur_fond = Color(0.2, 0.16, 0.26, 1)
+dialogue_arrivee = "poste_arrivee"
+nom_wagon = "Wagon-Poste"
+decor = "poste"
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(160, 520)
+
+[node name="PnjLeon" parent="." instance=ExtResource("3")]
+position = Vector2(640, 356)
+nom_affiche = "Léon"
+sprite = "leon"
+face = 1
+est_principal = true
+dialogue_intro = "w2_leon_intro"
+dialogue_apres_a = "w2_leon_apres_mj3"
+dialogue_fin = "w2_leon_fin_lieu"
+flag_a = "minijeu_tri_courrier_reussi"
+flag_b = "minijeu_course_pigeons_reussi"
+
+[node name="PnjSoa" parent="." instance=ExtResource("3")]
+position = Vector2(922, 320)
+nom_affiche = "Soa"
+sprite = "pass_soa"
+face = -1
+dialogue_id = "riviere_soa"
+dialogue_apres = "riviere_soa_apres"
+drapeau_apres = "minijeu_tri_courrier_reussi"
+
+[node name="BorneA" parent="." instance=ExtResource("4")]
+position = Vector2(128, 338)
+libelle = "Tri du courrier"
+nom_affiche = "Tri du courrier"
+scene_minijeu = "res://scenes/minijeux/TriCourrier.tscn"
+nom_minijeu = "tri_courrier"
+flag = "minijeu_tri_courrier_reussi"
+msg_verrou = "Parle d'abord à Léon."
+
+[node name="BorneB" parent="." instance=ExtResource("4")]
+position = Vector2(1152, 338)
+libelle = "Course des pigeons"
+nom_affiche = "Course des pigeons"
+scene_minijeu = "res://scenes/minijeux/CoursePigeons.tscn"
+nom_minijeu = "course_pigeons"
+flag = "minijeu_course_pigeons_reussi"
+msg_verrou = "Parle d'abord à Léon."
+
+[node name="Sortie" parent="." instance=ExtResource("5")]
+position = Vector2(1254, 470)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisPoste"
+libelle = "Porte"
+nom_destination = "Carte du train"
+drapeaux_requis = ["minijeu_tri_courrier_reussi", "minijeu_course_pigeons_reussi"]
+objet_requis = "manuel_mecanicien"
+message_bloque = "Les épreuves de ce wagon ne sont pas terminées."
+msg_objet = "Parle à Léon pour obtenir le manuel du mécanicien."
+taille = Vector2(150, 150)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(160, 520)
