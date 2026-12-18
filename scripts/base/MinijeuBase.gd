@@ -186,6 +186,7 @@ func terminer(reussi: bool, pts: int = 0) -> void:
 	if reussi:
 		if flag_reussite != "":
 			GameState.appliquer_drapeau(flag_reussite)
+		GameState.avancer_heure_apres_epreuve()
 		l.text = "RÉUSSI !"
 		s.text = "Score : %d" % score
 		Fx.succes()
