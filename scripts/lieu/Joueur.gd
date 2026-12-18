@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+const PERSOS = preload("res://scripts/Persos.gd")
 const VITESSE := 240.0
 
 var t := 0.0
@@ -58,4 +59,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	var bob := sin(t * 14.0) * 2.0 if velocity.length() > 5.0 else 0.0
-	Fx.perso(self, Vector2.ZERO, Fx.VERT, 1.0, bob)
+	PERSOS.dessiner(self, "joueur", bob)
